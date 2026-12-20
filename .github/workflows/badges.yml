@@ -1,0 +1,48 @@
+name: Language badges
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: language-badges
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const repo = context.repo;
+            const api = github.rest.git;
+            const ref = 'heads/badges';
+            const { data: languages } = await github.rest.repos.listLanguages(repo);
+            const total = Object.values(languages).reduce((sum, bytes) => sum + bytes, 0);
+            if (!total) throw new Error('GitHub has not computed language statistics yet.');
+            const badges = ['PHP', 'JavaScript'].map(label => {
+              const message = `${(100 * (languages[label] || 0) / total).toFixed(2)}%`;
+              const color = label === 'PHP' ? '777bb4' : 'f7df1e';
+              const content = JSON.stringify({ schemaVersion: 1, label, message, color }) + '\n';
+              return { path: `${label.toLowerCase()}.json`, type: 'blob', mode: '100644', content };
+            });
+            const { data: refs } = await api.listMatchingRefs({ ...repo, ref });
+            const parent = refs.find(r => r.ref === `refs/${ref}`)?.object.sha;
+            const base = parent ? (await api.getCommit({ ...repo, commit_sha: parent })).data.tree.sha : undefined;
+            const { data: tree } = await api.createTree({ ...repo, base_tree: base, tree: badges });
+            if (tree.sha !== base) {
+              const { data: commit } = await api.createCommit({
+                ...repo, message: 'Refresh language percentages', tree: tree.sha, parents: parent ? [parent] : []
+              });
+              if (parent) {
+                await api.updateRef({ ...repo, ref, sha: commit.sha, force: false });
+              } else {
+                await api.createRef({ ...repo, ref: `refs/${ref}`, sha: commit.sha });
+              }
+            }
