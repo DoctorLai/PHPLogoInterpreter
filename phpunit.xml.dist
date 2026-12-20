@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="class.logo.parser.php"
+         cacheDirectory=".phpunit.cache"
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnRisky="true"
+         failOnWarning="true">
+    <source>
+        <include>
+            <file>class.logo.php</file>
+            <file>class.logo.expression.php</file>
+            <file>class.logo.parser.php</file>
+            <file>class.storage.php</file>
+            <file>utils.php</file>
+        </include>
+    </source>
+    <testsuites>
+        <testsuite name="PHPLogoInterpreter">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>
