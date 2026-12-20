@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{locale}}" dir="{{direction}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{intro}}" />
+    <title>{{title}} · PHP Logo Interpreter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+    {{tags}}
+  </head>
+  <body>
+    <header>
+      <div class="container top">
+        <strong class="brand" dir="ltr">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#086958" />
+            <path d="M20 6 33 32 20 26 7 32Z" fill="#ffe06a" />
+            <path d="M20 15V26" stroke="#086958" stroke-width="2" />
+          </svg>
+          PHP Logo Interpreter
+        </strong>
+        <nav>
+          <select aria-label="{{language}}" id="language" hidden>
+            {{options}}
+          </select>
+          <a href="https://github.com/doctorlai/PHPLogoInterpreter" dir="ltr"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <h1>{{title}}</h1>
+      <p class="intro">{{intro}}</p>
+      <div class="picker" hidden>
+        <button type="button" data-id="flower">{{flower}}</button>
+        <button type="button" data-id="spiral">{{spiral}}</button>
+        <button type="button" data-id="star">{{star}}</button>
+      </div>
+      {{panels}}
+      <section class="setup">
+        <h2>{{run}}</h2>
+        <p>{{instructions}}</p>
+        <a class="download" href="php-logo-interpreter.zip" download
+          >{{download}} ZIP ↓</a
+        >
+        <pre
+          dir="ltr"
+        ><code id="command">php bin/logo.php examples/flower.logo &gt; flower.png</code></pre>
+      </section>
+    </main>
+    <footer class="container">
+      <a href="https://github.com/doctorlai/PHPLogoInterpreter#logo-syntax"
+        >{{reference}}</a
+      >
+      <a
+        href="https://github.com/doctorlai/PHPLogoInterpreter/blob/main/PRIVACY.md"
+        >{{privacy}}</a
+      >
+      <span>{{version}}: <bdi dir="ltr">{{stamp}}</bdi></span>
+    </footer>
+  </body>
+</html>

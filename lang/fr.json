@@ -1,0 +1,21 @@
+{
+  "name": "Français",
+  "language": "Langue",
+  "title": "Dessiner avec Logo",
+  "intro": "Choisissez un dessin pour voir ses commandes Logo. PHP génère chaque aperçu avec GD.",
+  "flower": "Fleur",
+  "flowerTip": "La procédure PETAL trace un pétale. Chaque commande RT 15 fait tourner la tortue de 15 degrés avant le pétale suivant.",
+  "spiral": "Spirale",
+  "spiralTip": "Le pas augmente de cinq pixels à chaque répétition. Remplacez RT 89 par RT 90 pour obtenir une spirale carrée.",
+  "star": "Étoile",
+  "starTip": "Cinq rotations de 144 degrés ferment l’étoile. Remplacez FD 408 RT 144 par FD 200 RT 72 pour tracer un pentagone.",
+  "copy": "Copier le code",
+  "copied": "Code copié.",
+  "manual": "Code sélectionné. Copiez-le manuellement.",
+  "run": "Dessiner en local",
+  "instructions": "Installez PHP 8.2 ou ultérieur avec GD et la prise en charge de PNG. Décompressez le ZIP et exécutez cette commande dans le dossier obtenu.",
+  "download": "Télécharger",
+  "reference": "Guide des commandes",
+  "privacy": "Confidentialité",
+  "version": "Version"
+}

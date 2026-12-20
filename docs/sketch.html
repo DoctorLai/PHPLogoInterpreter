@@ -1,0 +1,28 @@
+<article data-sketch="{{id}}" aria-label="{{label}}">
+  <div class="workbench">
+    <div class="preview">
+      <img src="examples/{{id}}.png" width="720" height="600" alt="{{label}}" />
+      <div class="tools">
+        <span dir="ltr">720 × 600 px</span>
+        <a href="examples/{{id}}.png" download>{{download}} PNG ↓</a>
+      </div>
+    </div>
+    <div class="source">
+      <div class="tools">
+        <a dir="ltr" href="examples/{{id}}.logo" download>{{id}}.logo ↓</a>
+        <button
+          class="copy"
+          type="button"
+          hidden
+          data-success="{{copied}}"
+          data-error="{{manual}}"
+        >
+          {{copy}}
+        </button>
+      </div>
+      <pre dir="ltr"><code>{{program}}</code></pre>
+      <span class="status" role="status"></span>
+    </div>
+  </div>
+  <p class="tip">{{tip}}</p>
+</article>

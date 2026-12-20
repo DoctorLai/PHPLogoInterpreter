@@ -1,0 +1,21 @@
+{
+  "name": "Español",
+  "language": "Idioma",
+  "title": "Dibuja con Logo",
+  "intro": "Elige un dibujo para ver sus instrucciones en Logo. PHP genera cada vista previa con GD.",
+  "flower": "Flor",
+  "flowerTip": "El procedimiento PETAL dibuja un pétalo. Cada RT 15 gira la tortuga 15 grados antes del siguiente pétalo.",
+  "spiral": "Espiral",
+  "spiralTip": "El paso aumenta cinco píxeles en cada repetición. Cambia RT 89 por RT 90 para obtener una espiral cuadrada.",
+  "star": "Estrella",
+  "starTip": "Cinco giros de 144 grados cierran la estrella. Sustituye FD 408 RT 144 por FD 200 RT 72 para dibujar un pentágono.",
+  "copy": "Copiar código",
+  "copied": "Código copiado.",
+  "manual": "Código seleccionado. Cópialo manualmente.",
+  "run": "Dibuja en tu equipo",
+  "instructions": "Instala PHP 8.2 o superior con GD y soporte para PNG. Descomprime el ZIP y ejecuta este comando en la carpeta extraída.",
+  "download": "Descargar",
+  "reference": "Referencia de comandos",
+  "privacy": "Privacidad",
+  "version": "Versión"
+}

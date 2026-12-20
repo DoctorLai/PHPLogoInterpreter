@@ -1,0 +1,21 @@
+{
+  "name": "Bahasa Indonesia",
+  "language": "Bahasa",
+  "title": "Menggambar dengan Logo",
+  "intro": "Pilih gambar untuk melihat perintah Logo yang digunakan. PHP membuat setiap pratinjau dengan GD.",
+  "flower": "Bunga",
+  "flowerTip": "Prosedur PETAL menggambar satu kelopak. Setiap RT 15 memutar kura-kura 15 derajat sebelum kelopak berikutnya.",
+  "spiral": "Spiral",
+  "spiralTip": "Panjang langkah bertambah lima piksel setiap pengulangan. Ubah RT 89 menjadi RT 90 untuk membuat spiral persegi.",
+  "star": "Bintang",
+  "starTip": "Lima putaran 144 derajat menutup bintang. Ganti FD 408 RT 144 dengan FD 200 RT 72 untuk menggambar segi lima.",
+  "copy": "Salin kode",
+  "copied": "Kode disalin.",
+  "manual": "Kode dipilih. Salin secara manual.",
+  "run": "Gambar di komputer Anda",
+  "instructions": "Pasang PHP 8.2 atau lebih baru dengan GD dan dukungan PNG. Ekstrak ZIP, lalu jalankan perintah ini di folder hasil ekstraksi.",
+  "download": "Unduh",
+  "reference": "Referensi perintah",
+  "privacy": "Privasi",
+  "version": "Versi"
+}

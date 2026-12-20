@@ -1,0 +1,21 @@
+{
+  "name": "Türkçe",
+  "language": "Dil",
+  "title": "Logo ile çizim",
+  "intro": "Logo komutlarını görmek için bir çizim seçin. PHP her önizlemeyi GD ile oluşturur.",
+  "flower": "Çiçek",
+  "flowerTip": "PETAL bir taç yaprağı çizer. Her RT 15 komutu bir sonraki yapraktan önce kaplumbağayı 15 derece döndürür.",
+  "spiral": "Spiral",
+  "spiralTip": "Adım uzunluğu her tekrarda beş piksel artar. Kare spiral için RT 89 yerine RT 90 yazın.",
+  "star": "Yıldız",
+  "starTip": "144 derecelik beş dönüş yıldızı tamamlar. Beşgen çizmek için FD 408 RT 144 yerine FD 200 RT 72 yazın.",
+  "copy": "Kodu kopyala",
+  "copied": "Kod kopyalandı.",
+  "manual": "Kod seçildi. Elle kopyalayın.",
+  "run": "Bilgisayarınızda çizin",
+  "instructions": "GD ve PNG desteğiyle PHP 8.2 veya üzerini kurun. ZIP dosyasını açıp çıkan klasörde bu komutu çalıştırın.",
+  "download": "İndir",
+  "reference": "Komut kılavuzu",
+  "privacy": "Gizlilik",
+  "version": "Sürüm"
+}

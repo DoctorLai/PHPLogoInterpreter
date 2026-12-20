@@ -1,0 +1,21 @@
+{
+  "name": "Polski",
+  "language": "Język",
+  "title": "Rysuj w Logo",
+  "intro": "Wybierz rysunek, aby zobaczyć polecenia Logo. PHP tworzy każdy podgląd za pomocą GD.",
+  "flower": "Kwiat",
+  "flowerTip": "Procedura PETAL rysuje jeden płatek. Polecenie RT 15 obraca żółwia o 15 stopni przed narysowaniem kolejnego płatka.",
+  "spiral": "Spirala",
+  "spiralTip": "Każdy krok jest o pięć pikseli dłuższy. Zmień RT 89 na RT 90, aby uzyskać kwadratową spiralę.",
+  "star": "Gwiazda",
+  "starTip": "Pięć obrotów o 144 stopnie zamyka gwiazdę. Zastąp FD 408 RT 144 poleceniami FD 200 RT 72, aby narysować pięciokąt.",
+  "copy": "Kopiuj kod",
+  "copied": "Skopiowano kod.",
+  "manual": "Zaznaczono kod. Skopiuj go ręcznie.",
+  "run": "Rysuj lokalnie",
+  "instructions": "Zainstaluj PHP 8.2 lub nowszy z GD i obsługą PNG. Rozpakuj ZIP i uruchom to polecenie w rozpakowanym folderze.",
+  "download": "Pobierz",
+  "reference": "Opis poleceń",
+  "privacy": "Prywatność",
+  "version": "Wersja"
+}

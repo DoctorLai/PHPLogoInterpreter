@@ -1,0 +1,21 @@
+{
+  "name": "简体中文",
+  "language": "语言",
+  "title": "用 Logo 绘图",
+  "intro": "选择一个图案，查看绘制它的 Logo 指令。每张预览图都由 PHP 的 GD 扩展生成。",
+  "flower": "花朵",
+  "flowerTip": "PETAL 过程绘制一片花瓣。每次执行 RT 15，海龟都会向右转 15 度，再绘制下一片花瓣。",
+  "spiral": "螺旋",
+  "spiralTip": "每次循环，步长增加 5 个像素。把 RT 89 改成 RT 90，就能画出方形螺旋。",
+  "star": "五角星",
+  "starTip": "每次转 144 度，转五次就画成了五角星。把 FD 408 RT 144 改成 FD 200 RT 72，就能画出五边形。",
+  "copy": "复制代码",
+  "copied": "代码已复制。",
+  "manual": "代码已选中，请手动复制。",
+  "run": "在本地绘图",
+  "instructions": "安装 PHP 8.2 或更高版本，并启用支持 PNG 的 GD 扩展。解压 ZIP 文件后，在解压目录中运行以下命令。",
+  "download": "下载",
+  "reference": "指令参考",
+  "privacy": "隐私说明",
+  "version": "版本"
+}
