@@ -1,0 +1,39 @@
+{
+    "name": "doctorlai/php-logo-interpreter",
+    "description": "Interpret Logo turtle graphics commands and draw on PHP GD images.",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "ext-gd": "*"
+    },
+    "require-dev": {
+        "ext-simplexml": "*",
+        "php-cs-fixer/shim": "^3.90",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "classmap": [
+            "class.logo.php",
+            "class.logo.expression.php",
+            "class.logo.parser.php",
+            "class.storage.php"
+        ]
+    },
+    "scripts": {
+        "format": "php-cs-fixer fix",
+        "lint": "php-cs-fixer check --diff",
+        "test": "phpunit",
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "@php -d memory_limit=512M vendor/bin/phpunit --fail-on-phpunit-warning --fail-on-empty-test-suite --path-coverage --coverage-clover coverage/clover.xml --coverage-xml coverage/xml",
+            "@php tools/coverage.php"
+        ],
+        "check": [
+            "@lint",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

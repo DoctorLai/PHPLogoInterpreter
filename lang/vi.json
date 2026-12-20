@@ -1,0 +1,21 @@
+{
+  "name": "Tiếng Việt",
+  "language": "Ngôn ngữ",
+  "title": "Vẽ bằng Logo",
+  "intro": "Chọn hình để xem các lệnh Logo dùng để vẽ. PHP dùng GD để tạo từng hình xem trước.",
+  "flower": "Bông hoa",
+  "flowerTip": "Thủ tục PETAL vẽ một cánh hoa. Mỗi lệnh RT 15 xoay rùa 15 độ trước khi vẽ cánh tiếp theo.",
+  "spiral": "Xoắn ốc",
+  "spiralTip": "Mỗi lần lặp, bước đi dài thêm năm điểm ảnh. Đổi RT 89 thành RT 90 để vẽ đường xoắn ốc vuông.",
+  "star": "Ngôi sao",
+  "starTip": "Năm lần xoay 144 độ khép kín ngôi sao. Thay FD 408 RT 144 bằng FD 200 RT 72 để vẽ hình ngũ giác.",
+  "copy": "Sao chép mã",
+  "copied": "Đã sao chép mã.",
+  "manual": "Đã chọn mã. Hãy sao chép thủ công.",
+  "run": "Vẽ trên máy tính của bạn",
+  "instructions": "Cài PHP 8.2 trở lên với GD và hỗ trợ PNG. Giải nén tệp ZIP rồi chạy lệnh này trong thư mục vừa giải nén.",
+  "download": "Tải xuống",
+  "reference": "Tra cứu lệnh",
+  "privacy": "Quyền riêng tư",
+  "version": "Phiên bản"
+}

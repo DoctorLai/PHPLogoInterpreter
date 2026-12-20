@@ -1,0 +1,21 @@
+{
+  "name": "Italiano",
+  "language": "Lingua",
+  "title": "Disegna con Logo",
+  "intro": "Scegli un disegno per vedere i comandi Logo. PHP genera ogni anteprima con GD.",
+  "flower": "Fiore",
+  "flowerTip": "La procedura PETAL disegna un petalo. Ogni comando RT 15 ruota la tartaruga di 15 gradi prima del petalo seguente.",
+  "spiral": "Spirale",
+  "spiralTip": "Il passo aumenta di cinque pixel a ogni ripetizione. Sostituisci RT 89 con RT 90 per ottenere una spirale quadrata.",
+  "star": "Stella",
+  "starTip": "Cinque rotazioni di 144 gradi chiudono la stella. Sostituisci FD 408 RT 144 con FD 200 RT 72 per disegnare un pentagono.",
+  "copy": "Copia codice",
+  "copied": "Codice copiato.",
+  "manual": "Codice selezionato. Copialo manualmente.",
+  "run": "Disegna in locale",
+  "instructions": "Installa PHP 8.2 o successivo con GD e supporto PNG. Estrai lo ZIP ed esegui questo comando nella cartella estratta.",
+  "download": "Scarica",
+  "reference": "Guida ai comandi",
+  "privacy": "Privacy",
+  "version": "Versione"
+}

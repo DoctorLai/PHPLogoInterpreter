@@ -1,123 +1,99 @@
-<?php 
-  // class.storage.php
-  
-  class Storage 
-  { 
-    private $_pairs = array(); 
-    
-    public function Storage($pairs=array()) 
-    { 
-      //$this->_paris = array(); 
-      foreach ($pairs as $keys=>$v) 
-      { 
-          $this->setVar($keys,$v); 
-      } 
-    } 
-    
-    public function getSize() 
-    { 
-      return (count($this->_pairs)); 
-    } 
-    
-    public function keys() 
-    { 
-      return (array_keys($this->_pairs)); 
-    } 
-    
-    public function values() 
-    { 
-      return (array_values($this->_pairs)); 
-    } 
-    
-    public function isVar($name) 
-    { 
-      return (array_key_exists($name, $this->_pairs)); 
-    } 
-    
-    public function getVar($name) 
-    { 
-      return (isset($this->_pairs[$name])) ? ($this->_pairs[$name]) : (NULL); 
-    } 
-    
-    public function delVar($name) 
-    { 
-      if (isset($this->_pairs[$name])) 
-      { 
-        unset($this->_pairs[$name]); 
-      } 
-    } 
-    
-    public function setVar($name, $value) 
-    { 
-      $this->delVar($name); 
-      if (!is_null($value)) 
-      { 
-        $this->_pairs[$name] = $value; 
-      } 
-      /* 
-      if ($name) 
-      { 
-        $this->_pairs[$name] = $value; 
-      } 
-      */ 
-    } 
-    
-    public function _setVar($name, $value) 
-    { 
-      if ($name) 
-      { 
-        $this->delVar($name); 
-        $this->_pairs[$name] = $value; 
-      } 
-    } 
-    
-    public function getAll() 
-    { 
-      return ($this->_pairs); 
-    } 
-    
-    public function _print() 
-    { 
-      print_r($this->_pairs); 
-    } 
-    
-    public function toQs() 
-    { 
-      $_q=''; 
-      foreach ($this->_pairs as $key=>$pair) 
-      { 
-        $key=urlencode(trim($key)); 
-        $pair=urlencode(trim($pair)); 
-        if (($key) && ($pair)) 
-        { 
-           $_q.="($key=$pair)"; 
-          } 
-      } 
-      $_q=str_replace(')(','&amp;',$_q); 
-      $_q=str_replace('(','',$_q); 
-      $_q=str_replace(')','',$_q); 
-      $_q='?'.$_q; 
-      return ($_q); 
-    } 
-    
-    public function toQs2() 
-    { 
-      $_q=''; 
-      foreach ($this->_pairs as $key=>$pair) 
-      { 
-        $key=urlencode(trim($key)); 
-        $pair=urlencode(trim($pair)); 
-        if (($key) && ($pair)) 
-        { 
-           $_q.="($key=$pair)"; 
-          } 
-      } 
-      $_q=str_replace(')(','&',$_q); 
-      $_q=str_replace('(','',$_q); 
-      $_q=str_replace(')','',$_q); 
-      $_q='?'.$_q; 
-      return ($_q); 
-    } 
-  }; 
-  
-?> 
+<?php
+
+class Storage
+{
+    private array $_pairs = [];
+
+    public function __construct($pairs = [])
+    {
+        $this->Storage($pairs);
+    }
+
+    /** Retained for callers that explicitly initialized an existing store. */
+    public function Storage($pairs = []): void
+    {
+        foreach ($pairs as $name => $value) {
+            $this->setVar($name, $value);
+        }
+    }
+
+    public function getSize(): int
+    {
+        return count($this->_pairs);
+    }
+
+    public function keys(): array
+    {
+        return array_keys($this->_pairs);
+    }
+
+    public function values(): array
+    {
+        return array_values($this->_pairs);
+    }
+
+    public function isVar($name): bool
+    {
+        return array_key_exists($name, $this->_pairs);
+    }
+
+    public function getVar($name): mixed
+    {
+        return $this->_pairs[$name] ?? null;
+    }
+
+    public function delVar($name): void
+    {
+        unset($this->_pairs[$name]);
+    }
+
+    public function setVar($name, $value): void
+    {
+        $this->delVar($name);
+        if ($value !== null) {
+            $this->_pairs[$name] = $value;
+        }
+    }
+
+    public function _setVar($name, $value): void
+    {
+        if ($name) {
+            $this->delVar($name);
+            $this->_pairs[$name] = $value;
+        }
+    }
+
+    public function getAll(): array
+    {
+        return $this->_pairs;
+    }
+
+    public function _print(): void
+    {
+        print_r($this->_pairs);
+    }
+
+    public function toQs(): string
+    {
+        return $this->queryString('&amp;');
+    }
+
+    public function toQs2(): string
+    {
+        return $this->queryString('&');
+    }
+
+    private function queryString(string $separator): string
+    {
+        $parts = [];
+        foreach ($this->_pairs as $key => $value) {
+            $key = urlencode(trim((string) $key));
+            $value = urlencode(trim((string) $value));
+            if ($key !== '' && $value !== '') {
+                $parts[] = "$key=$value";
+            }
+        }
+
+        return '?' . implode($separator, $parts);
+    }
+}

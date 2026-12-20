@@ -1,0 +1,23 @@
+{
+  "name": "php-logo-interpreter",
+  "version": "2026.12.20",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Development commands for PHP Logo Interpreter",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "composer format && prettier --write .",
+    "lint": "composer validate && composer lint && prettier --check . && node --check docs/app.js && node --check tools/build.mjs",
+    "test": "composer test",
+    "coverage": "composer coverage",
+    "build": "node tools/build.mjs",
+    "check": "npm run lint && npm run coverage && npm run build",
+    "ci": "npm run check"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3"
+  }
+}

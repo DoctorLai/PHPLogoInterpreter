@@ -1,0 +1,21 @@
+{
+  "name": "English",
+  "language": "Language",
+  "title": "Draw with Logo",
+  "intro": "Choose a drawing to explore its Logo commands. PHP renders each preview with GD.",
+  "flower": "Flower",
+  "flowerTip": "The PETAL procedure draws one petal. Each RT 15 turns the turtle 15 degrees before the next petal.",
+  "spiral": "Spiral",
+  "spiralTip": "The step grows by five pixels on each repeat. Change RT 89 to RT 90 for a square spiral.",
+  "star": "Star",
+  "starTip": "Five turns of 144 degrees close the star. Replace FD 408 RT 144 with FD 200 RT 72 to draw a pentagon.",
+  "copy": "Copy code",
+  "copied": "Code copied.",
+  "manual": "Code selected. Copy it manually.",
+  "run": "Render locally",
+  "instructions": "Install PHP 8.2+ with GD and PNG support. Extract the ZIP, then run this command in the extracted folder.",
+  "download": "Download",
+  "reference": "Command reference",
+  "privacy": "Privacy",
+  "version": "Version"
+}

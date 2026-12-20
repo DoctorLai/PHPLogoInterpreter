@@ -1,0 +1,10 @@
+{
+  "analytics": {
+    "enabled": true,
+    "src": "https://doctorlai.github.io/ga.js"
+  },
+  "adsense": {
+    "enabled": true,
+    "client": "ca-pub-5311181282559050"
+  }
+}

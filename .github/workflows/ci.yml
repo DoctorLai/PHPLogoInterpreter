@@ -1,0 +1,101 @@
+name: PHP
+
+on:
+  push:
+    branches-ignore: [badges]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4", "8.5"]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, dom, mbstring, simplexml, xml, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Check PHP syntax
+        run: git ls-files -z -- '*.php' | xargs -0 -n 1 php -l
+      - run: composer test
+
+  quality:
+    name: Style, coverage and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      report: ${{ steps.summary.outputs.report }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: gd, dom, mbstring, simplexml, xml, xmlwriter
+          tools: composer:v2
+          coverage: xdebug
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - name: Record coverage even if a threshold failed
+        id: summary
+        if: ${{ !cancelled() && hashFiles('coverage/summary.md') != '' }}
+        run: |
+          cat coverage/summary.md >> "$GITHUB_STEP_SUMMARY"
+          printf 'report=%s\n' "$(jq -Rs . coverage/summary.md)" >> "$GITHUB_OUTPUT"
+
+  comment:
+    name: Update PR coverage comment
+    needs: quality
+    if: >-
+      !cancelled() && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      needs.quality.outputs.report != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          COVERAGE_JSON: ${{ needs.quality.outputs.report }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const marker = '<!-- php-logo-coverage -->';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const footer = `Generated in [workflow #${context.runNumber}](${run}) for commit \`${pr.head.sha.slice(0, 7)}\` by PHPUnit and Xdebug.`;
+            const body = `${marker}\n${JSON.parse(process.env.COVERAGE_JSON)}\n${footer}`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100
+            });
+            const existing = comments.find(c => c.user.login === 'github-actions[bot]' && c.body?.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+            }

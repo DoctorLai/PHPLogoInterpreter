@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.logo text
+*.png binary
+*.zip binary
+
+/.github export-ignore

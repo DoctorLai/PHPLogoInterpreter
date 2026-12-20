@@ -1,0 +1,11 @@
+/vendor/
+/node_modules/
+/coverage/
+/dist/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/star.png
+/square.png
+/flower.png
+/spiral.png
+/npm-debug.log*

@@ -1,0 +1,5 @@
+ht setpensize 5
+pu setxy -126 -170
+seta 18 pd
+setpc 13715712
+repeat 5 [fd 408 rt 144]

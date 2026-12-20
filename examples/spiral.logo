@@ -1,0 +1,6 @@
+ht setpensize 3
+repeat 90 [
+  setpc 351166+:repcount*65536
+  fd :repcount*5
+  rt 89
+]

@@ -1,0 +1,14 @@
+ht setpensize 2
+to petal
+  repeat 2 [
+    repeat 30 [fd 9 rt 3]
+    rt 90
+  ]
+end
+
+repeat 12 [
+  setpc 554861
+  petal rt 15
+  setpc 12728667
+  petal rt 15
+]

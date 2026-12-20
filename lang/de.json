@@ -1,0 +1,21 @@
+{
+  "name": "Deutsch",
+  "language": "Sprache",
+  "title": "Zeichnen mit Logo",
+  "intro": "Wähle eine Zeichnung, um die Logo-Befehle zu sehen. PHP erzeugt jede Vorschau mit GD.",
+  "flower": "Blume",
+  "flowerTip": "Die Prozedur PETAL zeichnet ein Blütenblatt. RT 15 dreht die Schildkröte vor dem nächsten Blatt um 15 Grad.",
+  "spiral": "Spirale",
+  "spiralTip": "Mit jeder Wiederholung wächst die Schrittlänge um fünf Pixel. Ersetze RT 89 durch RT 90 für eine quadratische Spirale.",
+  "star": "Stern",
+  "starTip": "Fünf Drehungen um 144 Grad schließen den Stern. Ersetze FD 408 RT 144 durch FD 200 RT 72 für ein Fünfeck.",
+  "copy": "Code kopieren",
+  "copied": "Code kopiert.",
+  "manual": "Code ausgewählt. Bitte manuell kopieren.",
+  "run": "Lokal zeichnen",
+  "instructions": "Installiere PHP ab Version 8.2 mit GD und PNG-Unterstützung. Entpacke die ZIP-Datei und führe diesen Befehl im entpackten Ordner aus.",
+  "download": "Herunterladen",
+  "reference": "Befehlsreferenz",
+  "privacy": "Datenschutz",
+  "version": "Version"
+}
