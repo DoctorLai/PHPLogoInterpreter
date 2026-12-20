@@ -1,0 +1,36 @@
+# Changelog
+
+## 2026-12-20
+
+### Added
+
+- Render a Logo file or standard input with [the CLI](bin/logo.php).
+- Set line and arc width with `SETPENSIZE` and erase with `PE`.
+- Read nonfatal parser diagnostics with `getWarnings()` without drawing them.
+- Build a runtime ZIP and a static tutorial from three [examples](examples/)
+  and 25 translations. The published tutorial loads Google Analytics and
+  AdSense, both configured in [docs/site.json](docs/site.json).
+- Run PHPUnit on PHP 8.2–8.5, enforce coverage minimums and report results on
+  pull requests. Added Composer and npm development commands.
+
+### Changed
+
+- The supported PHP range is now 8.2 through 8.x with GD. Existing PHP
+  filenames and standalone loading remain available.
+- Logo expressions use a numeric parser instead of PHP `eval()`. Malformed
+  expressions and division by zero return interpreter diagnostics.
+- Subsequent `parse()` calls retain the canvas and global variables, but not
+  partial commands, procedure definitions or warnings from previous input.
+- `parse()` always returns an integer status, including `LOGO_OK` for empty
+  input. Diagnostics no longer end with internal source line numbers, and
+  several messages were reworded.
+
+### Fixed
+
+- Removed invalid call-time references, duplicate includes, global error
+  reporting changes and stray output that could corrupt PNGs.
+- Corrected loop timing, nested `REPCOUNT`, procedure-local bindings, `STOP`,
+  numeric variable precision and block comments at the end of input.
+- Fixed clipping and wrapping, palette colors changing previous strokes,
+  edge pixel reads, explicit text font offsets and fill coordinates.
+- Preserve zero values when encoding stored variables in query strings.
