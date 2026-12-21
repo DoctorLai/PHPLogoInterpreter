@@ -3,6 +3,8 @@
   "language": "Bahasa",
   "title": "Menggambar dengan Logo",
   "intro": "Pilih gambar untuk melihat perintah Logo yang digunakan. PHP membuat setiap pratinjau dengan GD.",
+  "description": "Pelajari grafika kura-kura Logo dengan PHP Logo Interpreter. Jelajahi contoh program beserta gambarnya, lalu buat gambar PNG di komputer Anda.",
+  "keywords": "Logo, grafika kura-kura, pemrograman Logo, interpreter Logo, PHP, GD, PNG, tutorial",
   "flower": "Bunga",
   "flowerTip": "Prosedur PETAL menggambar satu kelopak. Setiap RT 15 memutar kura-kura 15 derajat sebelum kelopak berikutnya.",
   "spiral": "Spiral",

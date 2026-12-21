@@ -3,6 +3,8 @@
   "language": "Language",
   "title": "Draw with Logo",
   "intro": "Choose a drawing to explore its Logo commands. PHP renders each preview with GD.",
+  "description": "Learn Logo turtle graphics with the PHP Logo Interpreter. Explore example programs and their drawings, then render PNG images on your own computer.",
+  "keywords": "Logo, turtle graphics, Logo programming, Logo interpreter, PHP, GD, PNG, tutorial",
   "flower": "Flower",
   "flowerTip": "The PETAL procedure draws one petal. Each RT 15 turns the turtle 15 degrees before the next petal.",
   "spiral": "Spiral",

@@ -107,8 +107,17 @@ for (const id of sketches) {
   copyFileSync(file, `${site}/${file}`);
 }
 
-// Optional third-party scripts for the published tutorial, set in docs/site.json.
-const { analytics, adsense } = JSON.parse(read("docs/site.json"));
+// Published address and optional third-party scripts for the tutorial, set in docs/site.json.
+const { url, analytics, adsense } = JSON.parse(read("docs/site.json"));
+const home = URL.canParse(url) ? new URL(url) : undefined;
+if (
+  home?.protocol !== "https:" ||
+  !home.pathname.endsWith("/") ||
+  home.search ||
+  home.hash
+) {
+  throw new Error("docs/site.json: url must be an https URL ending with /");
+}
 if (
   typeof analytics?.enabled !== "boolean" ||
   typeof adsense?.enabled !== "boolean"
@@ -138,6 +147,13 @@ const page = read("docs/index.html");
 const sketch = read("docs/sketch.html");
 const filename = (locale) =>
   locale === "en" ? "index.html" : `${locale}.html`;
+const address = (locale) =>
+  new URL(locale === "en" ? "" : filename(locale), home).href;
+// Search engines find each translation through these links, not the language menu.
+const alternates = [...locales.keys(), "x-default"].map(
+  (tag) =>
+    `<link rel="alternate" hreflang="${tag}" href="${escape(address(tag === "x-default" ? "en" : tag))}" />`,
+);
 for (const [locale, texts] of locales) {
   const options = Array.from(
     locales,
@@ -158,6 +174,9 @@ for (const [locale, texts] of locales) {
     locale,
     direction: ["ar", "fa", "ur"].includes(locale) ? "rtl" : "ltr",
     stamp: escape(stamp),
+    canonical: escape(address(locale)),
+    alternates: alternates.join("\n    "),
+    image: escape(new URL("examples/flower.png", home).href),
     options: options.join("\n"),
     panels: panels.join("\n"),
     tags: tags.join("\n    "),

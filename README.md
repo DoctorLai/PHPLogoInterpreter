@@ -7,7 +7,6 @@
 [![Code style](https://img.shields.io/badge/code%20style-PSR--12-086958)](.php-cs-fixer.dist.php)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-086958)](CONTRIBUTING.md)
 [![Privacy](https://img.shields.io/badge/privacy-local%20rendering-086958)](PRIVACY.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/PHPLogoInterpreter)
 
 Draw on a PHP [GD](https://www.php.net/manual/en/book.image.php) image with Logo
 turtle commands. Render a file at the command line or embed the interpreter in
@@ -15,7 +14,8 @@ a PHP application. Neither requires Node.js or Composer.
 
 [Illustrated tutorial](https://doctorlai.github.io/PHPLogoInterpreter/) ·
 [Logo examples](examples/) · [Command reference](#logo-syntax) ·
-[Original online demo](https://steakovercooked.com/Software.Logo)
+[Original online demo](https://steakovercooked.com/Software.Logo) ·
+[Ask DeepWiki](https://deepwiki.com/doctorlai/PHPLogoInterpreter)
 
 <details>
 <summary>Repository activity and languages</summary>

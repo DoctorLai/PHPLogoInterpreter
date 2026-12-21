@@ -58,8 +58,9 @@ No coverage files are uploaded to a reporting service.
 
 Edit the [HTML, CSS and JavaScript](docs/) and the [Logo examples](examples/).
 For a translation, copy [en.json](lang/en.json) to a canonical language tag
-such as `fr.json`. Translate the values, keep Logo commands unchanged and use
-the language's own name for `name`. The build rejects missing or empty strings.
+such as `fr.json`. Translate the values, including the search `description`
+and `keywords`, keep Logo commands unchanged and use the language's own name
+for `name`. The build rejects missing or empty strings.
 
 ```sh
 npm run build
@@ -90,9 +91,11 @@ needs permission to create and update `badges`, not to push to `main`.
 It reads GitHub's language byte counts and commits only changed badge data.
 Both workflows can be run manually on `main`.
 
-[docs/site.json](docs/site.json) controls the tutorial's third-party scripts.
-Set `analytics.enabled` or `adsense.enabled` to `false` to leave a script out,
-or change `analytics.src` (an HTTPS URL) or `adsense.client` (`ca-pub-`
-followed by digits). The build rejects other values. The shared Analytics tag
-does not count pages served over HTTP, such as local previews. Update
-[PRIVACY.md](PRIVACY.md) when you change these services.
+[docs/site.json](docs/site.json) sets the tutorial's published address and
+third-party scripts. `url` (an HTTPS URL ending in `/`) builds each page's
+canonical, language and preview links. Set `analytics.enabled` or
+`adsense.enabled` to `false` to leave a script out, or change `analytics.src`
+(an HTTPS URL) or `adsense.client` (`ca-pub-` followed by digits). The build
+rejects other values. The shared Analytics tag does not count pages served over
+HTTP, such as local previews. Update [PRIVACY.md](PRIVACY.md) when you change
+these services.

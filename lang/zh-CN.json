@@ -3,6 +3,8 @@
   "language": "语言",
   "title": "用 Logo 绘图",
   "intro": "选择一个图案，查看绘制它的 Logo 指令。每张预览图都由 PHP 的 GD 扩展生成。",
+  "description": "使用 PHP Logo Interpreter 学习 Logo 海龟绘图。浏览示例程序及其图案，然后在本地生成 PNG 图片。",
+  "keywords": "Logo, 海龟绘图, Logo 编程, Logo 解释器, PHP, GD, PNG, 编程教程",
   "flower": "花朵",
   "flowerTip": "PETAL 过程绘制一片花瓣。每次执行 RT 15，海龟都会向右转 15 度，再绘制下一片花瓣。",
   "spiral": "螺旋",

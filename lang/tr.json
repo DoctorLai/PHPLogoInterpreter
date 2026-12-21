@@ -3,6 +3,8 @@
   "language": "Dil",
   "title": "Logo ile çizim",
   "intro": "Logo komutlarını görmek için bir çizim seçin. PHP her önizlemeyi GD ile oluşturur.",
+  "description": "PHP Logo Interpreter ile Logo kaplumbağa grafiklerini öğrenin. Örnek programları ve çizimlerini inceleyin, ardından bilgisayarınızda PNG görüntüleri oluşturun.",
+  "keywords": "Logo, kaplumbağa grafikleri, Logo programlama, Logo yorumlayıcısı, PHP, GD, PNG, eğitim",
   "flower": "Çiçek",
   "flowerTip": "PETAL bir taç yaprağı çizer. Her RT 15 komutu bir sonraki yapraktan önce kaplumbağayı 15 derece döndürür.",
   "spiral": "Spiral",
