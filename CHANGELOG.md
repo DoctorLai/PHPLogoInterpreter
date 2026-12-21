@@ -4,6 +4,8 @@
 
 ### Added
 
+- Release the project under the [MIT License](LICENSE). The runtime ZIP
+  includes the license.
 - Open the [original online demo](https://steakovercooked.com/Software.Logo)
   from the tutorial footer.
 
