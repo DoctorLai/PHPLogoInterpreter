@@ -38,9 +38,10 @@ return code and location. Avoid snapshots of the sample image because its
 timing and memory text varies.
 
 `npm run coverage` sets `XDEBUG_MODE=coverage` and runs PHPUnit with branch
-tracking. The [source filter](phpunit.xml.dist) covers the interpreter, canvas,
-expression parser, variable store and utility functions. The sample and CLI
-are tested in separate PHP processes. They are not part of the library totals.
+tracking. The [source filter](phpunit.xml.dist) covers everything in `src/`:
+the interpreter, canvas, expression parser, variable store and utility
+functions. The sample and CLI are tested in separate PHP processes. They are
+not part of the library totals.
 
 The [coverage check](tools/coverage.php) enforces **80% per category** across
 the library before rounding. PHPUnit's Clover exporter counts executable

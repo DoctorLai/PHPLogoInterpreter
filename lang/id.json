@@ -16,6 +16,7 @@
   "instructions": "Pasang PHP 8.2 atau lebih baru dengan GD dan dukungan PNG. Ekstrak ZIP, lalu jalankan perintah ini di folder hasil ekstraksi.",
   "download": "Unduh",
   "reference": "Referensi perintah",
+  "demo": "Demo daring",
   "privacy": "Privasi",
   "version": "Versi"
 }

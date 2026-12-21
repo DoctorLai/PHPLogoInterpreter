@@ -321,6 +321,7 @@ final class LogoParserTest extends TestCase
         yield 'invalid expression' => ['fd 1+', LOGO_ERROR_BAD_COMMAND];
         yield 'unbalanced expression' => ['fd (1+2', LOGO_ERROR_BAD_COMMAND];
         yield 'division by zero' => ['fd 10/(3-3)', LOGO_ERROR_BAD_COMMAND];
+        yield 'integer operand beyond int range' => ['fd 10**30%7', LOGO_ERROR_BAD_COMMAND];
         yield 'invalid skipped operand' => ['if 1||(2+) [fd 1]', LOGO_ERROR_BAD_COMMAND];
         yield 'unrepresentable wrap' => ['wrap fd 2**80', LOGO_ERROR_BAD_COMMAND];
         yield 'invalid assignment' => ['make "x 1%0', LOGO_ERROR_MAKE_INVALID_VALUE];

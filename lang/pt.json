@@ -16,6 +16,7 @@
   "instructions": "Instale o PHP 8.2 ou superior com GD e suporte a PNG. Descompacte o ZIP e execute este comando na pasta extraída.",
   "download": "Baixar",
   "reference": "Guia de comandos",
+  "demo": "Demonstração online",
   "privacy": "Privacidade",
   "version": "Versão"
 }

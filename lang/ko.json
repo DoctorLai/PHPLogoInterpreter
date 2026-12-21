@@ -16,6 +16,7 @@
   "instructions": "PNG를 지원하는 GD와 PHP 8.2 이상을 설치하세요. ZIP 파일의 압축을 풀고 해당 폴더에서 다음 명령을 실행하세요.",
   "download": "다운로드",
   "reference": "명령어 안내",
+  "demo": "온라인 데모",
   "privacy": "개인정보 처리방침",
   "version": "버전"
 }

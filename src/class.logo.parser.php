@@ -47,38 +47,38 @@ define('LOGO_ERROR_INVALID_PEN_SIZE', 34);
 
 class LogoParser
 {
-    public $_logo;
-    public $_s;
-    public $_vars;
-    public $_makevars;
-    public $_coms = [];
-    public $_args = [];
-    public $_lineX;
-    public $_lineY;
-    public $_warnings = [];
-    public $_lineW;
-    public $_maxW;
-    public $_repeat = [];
-    public $_repeatT = [];
-    public $_maxT;
-    public $_runningT;
-    public $_maxProcLevel;
-    public $_endT = 0.0;
-    public $_maxProc;
-    public $_inProc;
-    public $_rlvl;
-    public $_to_names = [];
-    public $_to_start = [];
-    public $_to_end = [];
-    public $_to_args = [];
-    public $_to_counting_args;
-    public $_var_stack = [];
-    public $_istruecolor;
-    public $_runningProc = [];
-    public $Logo_Color_R = [0, 0, 0, 0, 255, 255, 165, 211, 153, 173, 127, 224, 250, 221, 255, 255];
-    public $Logo_Color_G = [0, 0, 255, 255, 0, 0, 42, 211, 153, 216, 255, 255, 128, 221, 255, 255];
-    public $Logo_Color_B = [0, 255, 0, 255, 0, 255, 42, 211, 153, 230, 212, 255, 114, 221, 0, 255];
-    public $_keywords_args = [
+    public Logo $_logo;
+    public ?string $_s = null;
+    public Storage $_vars;
+    public Storage $_makevars;
+    public array $_coms = [];
+    public array $_args = [];
+    public int $_lineX;
+    public int $_lineY;
+    public array $_warnings = [];
+    public string $_lineW;
+    public int $_maxW;
+    public array $_repeat = [];
+    public array $_repeatT = [];
+    public int $_maxT;
+    public int|float $_runningT = 0;
+    public int $_maxProcLevel;
+    public float $_endT = 0.0;
+    public int $_maxProc;
+    public bool $_inProc;
+    public int $_rlvl;
+    public array $_to_names = [];
+    public array $_to_start = [];
+    public array $_to_end = [];
+    public array $_to_args = [];
+    public bool $_to_counting_args;
+    public array $_var_stack = [];
+    public int $_istruecolor;
+    public array $_runningProc = [];
+    public array $Logo_Color_R = [0, 0, 0, 0, 255, 255, 165, 211, 153, 173, 127, 224, 250, 221, 255, 255];
+    public array $Logo_Color_G = [0, 0, 255, 255, 0, 0, 42, 211, 153, 216, 255, 255, 128, 221, 255, 255];
+    public array $Logo_Color_B = [0, 255, 0, 255, 0, 255, 42, 211, 153, 230, 212, 255, 114, 221, 0, 255];
+    public array $_keywords_args = [
         'FORWARD', 'FD', 'WALK', 'JUMP', 'TURN', 'JMP',
         'BACK', 'BK',
         'RIGHT', 'RT',
@@ -105,7 +105,7 @@ class LogoParser
         'FOREVER',
         'SETFC', 'SETFLOODCOLOR', 'SETFLOODCOLOUR'
     ];
-    public $_keywords = [
+    public array $_keywords = [
         'HT', 'HIDETURTLE',
         'ST', 'SHOWTURTLE',
         'PU', 'PENUP',
@@ -162,95 +162,56 @@ class LogoParser
         $this->_vars->setVar('DEGREE', $this->_logo->getD());
     }
 
-    public function setMaxTimeout($d)
+    public function setMaxTimeout(int|float $d): void
     {
         $this->_maxT = max(1, min(5, (int) $d));
     }
 
-    public function getMaxTimeout()
+    public function getMaxTimeout(): int
     {
         return $this->_maxT;
     }
 
-    public function getMsg($code, $x = 0, $y = 0, $w = '')
+    public function getMsg(int $code, int $x = 0, int $y = 0, string $w = ''): string
     {
-        $code = (int) $code;
-        $m = '';
-        switch ($code) {
-            case LOGO_OK:
-            case LOGO_OK_PROC_RETURN: $m = 'OK - EXECUTED';
-                break;
-            case LOGO_ERROR_UNFINISHED_COMMENTS: $m = 'ERROR - UNFINISHED COMMENTS';
-                break;
-            case LOGO_ERROR_MISSING_COMMAND: $m = 'ERROR - MISSING COMMAND';
-                break;
-            case LOGO_WARNING_NUMBER_ROUNDED: $m = 'WARNING - FLOAT ROUNDED AS INTEGER';
-                break;
-            case LOGO_ERROR_MISSING_ARG: $m = 'ERROR - MISSING ARGUMENTS';
-                break;
-            case LOGO_ERROR_BAD_COMMAND: $m = 'ERROR - UNKNOWN COMMAND OR PROCEDURE';
-                break;
-            case LOGO_WARNING_UNSUPPORTED_BG_CHANGE: $m = 'WARNING - SCREEN COLOR TAKES EFFECT ON CLEAR OR CS';
-                break;
-            case LOGO_ERROR_TOO_MANY_LEFT: $m = 'ERROR - MISSING ]';
-                break;
-            case LOGO_ERROR_TOO_MANY_RIGHT: $m = 'ERROR - MISSING [';
-                break;
-            case LOGO_INFORMATION_TOO_MANY_WARNING: $m = 'MSG - TOO MANY WARNINGS, THE REST IGNORED';
-                break;
-            case LOGO_ERROR_TIME_OUT: $m = 'ERROR - TIME OUT';
-                break;
-            case LOGO_WARNING_MISSING_REPEAT_BODY: $m = 'WARNING - MISSING A GROUP STATEMENT';
-                break;
-            case LOGO_WARNING_NOT_FULLY_IMPLEMENTED: $m = 'WARNING - NOT FULLY IMPLEMENTED';
-                break;
-            case LOGO_ERROR_STOP_NOT_IN_PROC: $m = 'ERROR - CAN ONLY USE STOP IN PROCEDURE';
-                break;
-            case LOGO_ERROR_END_NOT_FOUND: $m = 'ERROR - MISSING END FOR PROCEDURE';
-                break;
-            case LOGO_ERROR_KEYWORD_IN_USE: $m = 'ERROR - PROCEDURE NAME IS A RESERVED KEYWORD';
-                break;
-            case LOGO_ERROR_NESTED_PROCEDURE_NOT_ALLOWED: $m = 'ERROR - NESTED PROCEDURE NOT ALLOWED';
-                break;
-            case LOGO_ERROR_INVALID_PROC_NAME: $m = 'ERROR - INVALID PROCEDURE NAME';
-                break;
-            case LOGO_ERROR_PROC_DEFINED: $m = 'ERROR - PROCEDURE CAN NOT BE RE-DEFINED';
-                break;
-            case LOGO_ERROR_NO_TO: $m = 'ERROR - CANNOT FIND TO TO START DEFINING PROCEDURE';
-                break;
-            case LOGO_ERROR_INVALID_SYMBOL: $m = 'ERROR - NOT A VALID PROCEDURE NAME';
-                break;
-            case LOGO_ERROR_TOO_MANY_PROC: $m = 'ERROR - EXCEED MAXIMUM ' . $this->_maxProc . ' DEFINED PROCEDURES ';
-                break;
-            case LOGO_WARNING_TURTLE_OUT: $m = 'WARNING - TURTLE IS OUT OF BOUND';
-                break;
-            case LOGO_ERROR_REPEAT_PROC_ARG: $m = 'ERROR - DUPLICATION OF PROCEDURE ARGUMENTS';
-                break;
-            case LOGO_ERROR_TOO_MANY_LEVELS: $m = 'ERROR - TOO MANY LEVELS OF PROCEDURE';
-                break;
-            case LOGO_WARNING_LOCAL_MAKE_GLOBALUSE: $m = 'WARNING - LOCAL VARIABLE OUTSIDE A PROCEDURE';
-                break;
-            case LOGO_ERROR_MAKE_NEED_QUOTE: $m = 'ERROR - MAKE VARIABLE NEEDS A DOUBLE QUOTE';
-                break;
-            case LOGO_ERROR_MAKE_INVALID_NAME: $m = 'ERROR - MAKE VARIABLE IS NOT A VALID KEYWORD';
-                break;
-            case LOGO_ERROR_MAKE_INVALID_VALUE: $m = 'ERROR - MAKE DOES NOT HAVE A VALID VALUE';
-                break;
-            case LOGO_ERROR_UNKNOWN_GROUP: $m = 'ERROR - UNKNOWN ACTION TO START A GROUP [';
-                break;
-            case LOGO_ERROR_NO_REPEAT_TIME: $m = 'ERROR - NOT ENOUGH INPUT TO REPEAT';
-                break;
-            case LOGO_ERROR_UNSUPPORTED_GROUP_ACTION: $m = 'ERROR - UNSUPPORTED GROUP ACTION';
-                break;
-            case LOGO_ERROR_MISSING_BOOLEAN: $m = 'ERROR - IF STATEMENT MISSING BOOLEAN EXPRESSION';
-                break;
-            case LOGO_WARNING_UNSUPPORTED_COLOR: $m = 'WARNING - UNSUPPORTED COLOR';
-                break;
-            case LOGO_ERROR_INVALID_PEN_SIZE: $m = 'ERROR - INVALID PEN SIZE';
-                break;
-            default: $m = 'ERROR - UNKNOWN REASONS FAILED THE PROCESS';
-                break;
-        }
+        $m = match ($code) {
+            LOGO_OK, LOGO_OK_PROC_RETURN => 'OK - EXECUTED',
+            LOGO_ERROR_UNFINISHED_COMMENTS => 'ERROR - UNFINISHED COMMENTS',
+            LOGO_ERROR_MISSING_COMMAND => 'ERROR - MISSING COMMAND',
+            LOGO_WARNING_NUMBER_ROUNDED => 'WARNING - FLOAT ROUNDED AS INTEGER',
+            LOGO_ERROR_MISSING_ARG => 'ERROR - MISSING ARGUMENTS',
+            LOGO_ERROR_BAD_COMMAND => 'ERROR - UNKNOWN COMMAND OR PROCEDURE',
+            LOGO_WARNING_UNSUPPORTED_BG_CHANGE => 'WARNING - SCREEN COLOR TAKES EFFECT ON CLEAR OR CS',
+            LOGO_ERROR_TOO_MANY_LEFT => 'ERROR - MISSING ]',
+            LOGO_ERROR_TOO_MANY_RIGHT => 'ERROR - MISSING [',
+            LOGO_INFORMATION_TOO_MANY_WARNING => 'MSG - TOO MANY WARNINGS, THE REST IGNORED',
+            LOGO_ERROR_TIME_OUT => 'ERROR - TIME OUT',
+            LOGO_WARNING_MISSING_REPEAT_BODY => 'WARNING - MISSING A GROUP STATEMENT',
+            LOGO_WARNING_NOT_FULLY_IMPLEMENTED => 'WARNING - NOT FULLY IMPLEMENTED',
+            LOGO_ERROR_STOP_NOT_IN_PROC => 'ERROR - CAN ONLY USE STOP IN PROCEDURE',
+            LOGO_ERROR_END_NOT_FOUND => 'ERROR - MISSING END FOR PROCEDURE',
+            LOGO_ERROR_KEYWORD_IN_USE => 'ERROR - PROCEDURE NAME IS A RESERVED KEYWORD',
+            LOGO_ERROR_NESTED_PROCEDURE_NOT_ALLOWED => 'ERROR - NESTED PROCEDURE NOT ALLOWED',
+            LOGO_ERROR_INVALID_PROC_NAME => 'ERROR - INVALID PROCEDURE NAME',
+            LOGO_ERROR_PROC_DEFINED => 'ERROR - PROCEDURE CAN NOT BE RE-DEFINED',
+            LOGO_ERROR_NO_TO => 'ERROR - CANNOT FIND TO TO START DEFINING PROCEDURE',
+            LOGO_ERROR_INVALID_SYMBOL => 'ERROR - NOT A VALID PROCEDURE NAME',
+            LOGO_ERROR_TOO_MANY_PROC => 'ERROR - EXCEED MAXIMUM ' . $this->_maxProc . ' DEFINED PROCEDURES',
+            LOGO_WARNING_TURTLE_OUT => 'WARNING - TURTLE IS OUT OF BOUND',
+            LOGO_ERROR_REPEAT_PROC_ARG => 'ERROR - DUPLICATION OF PROCEDURE ARGUMENTS',
+            LOGO_ERROR_TOO_MANY_LEVELS => 'ERROR - TOO MANY LEVELS OF PROCEDURE',
+            LOGO_WARNING_LOCAL_MAKE_GLOBALUSE => 'WARNING - LOCAL VARIABLE OUTSIDE A PROCEDURE',
+            LOGO_ERROR_MAKE_NEED_QUOTE => 'ERROR - MAKE VARIABLE NEEDS A DOUBLE QUOTE',
+            LOGO_ERROR_MAKE_INVALID_NAME => 'ERROR - MAKE VARIABLE IS NOT A VALID KEYWORD',
+            LOGO_ERROR_MAKE_INVALID_VALUE => 'ERROR - MAKE DOES NOT HAVE A VALID VALUE',
+            LOGO_ERROR_UNKNOWN_GROUP => 'ERROR - UNKNOWN ACTION TO START A GROUP [',
+            LOGO_ERROR_NO_REPEAT_TIME => 'ERROR - NOT ENOUGH INPUT TO REPEAT',
+            LOGO_ERROR_UNSUPPORTED_GROUP_ACTION => 'ERROR - UNSUPPORTED GROUP ACTION',
+            LOGO_ERROR_MISSING_BOOLEAN => 'ERROR - IF STATEMENT MISSING BOOLEAN EXPRESSION',
+            LOGO_WARNING_UNSUPPORTED_COLOR => 'WARNING - UNSUPPORTED COLOR',
+            LOGO_ERROR_INVALID_PEN_SIZE => 'ERROR - INVALID PEN SIZE',
+            default => 'ERROR - UNKNOWN REASONS FAILED THE PROCESS',
+        };
         if (!$x || !$y) {
             $x = $this->_lineX;
             $y = $this->_lineY;
@@ -260,12 +221,12 @@ class LogoParser
         return "$m$word AT ROW $y COL $x";
     }
 
-    public function getMemAndTime()
+    public function getMemAndTime(): string
     {
         return '[IN ' . round($this->_endT, 5) . ' SECONDS, ' . (memory_get_usage()) . ' BYTES ALLOCATED]';
     }
 
-    public static function isSymbol($s)
+    public static function isSymbol(string $s): bool
     {
         $length = strlen($s);
         if (!$length || isDigit($s[0])) {
@@ -280,7 +241,7 @@ class LogoParser
         return true;
     }
 
-    public function isGood($s)
+    public function isGood(string $s): bool
     {
         return self::isSymbol($s)
             && !in_array($s, $this->_keywords, true)
@@ -288,14 +249,14 @@ class LogoParser
             && !in_array($s, $this->_to_names, true);
     }
 
-    public static function str2num($str, &$changes)
+    public static function str2num(string $str, &$changes): int|float|bool|string
     {
         $value = LogoExpression::evaluate($str);
         $changes = $value === null;
         return $value ?? '0';
     }
 
-    public function isNumber($s, &$realnum, &$value)
+    public function isNumber(string $s, &$realnum, &$value): bool
     {
         $random = null;
         $value = LogoExpression::evaluate($s, function (string $name) use (&$random) {
@@ -325,7 +286,7 @@ class LogoParser
         return true;
     }
 
-    public static function getNextWord($s, $i, $U, &$j)
+    public static function getNextWord(string $s, int $i, int $U, &$j): string
     {
         while ($i <= $U && isSpace($s[$i])) {
             ++$i;
@@ -364,7 +325,7 @@ class LogoParser
         return $messages;
     }
 
-    public function printWarnings()
+    public function printWarnings(): int
     {
         $y = -$this->_logo->getImageHY();
         foreach ($this->getWarnings() as $message) {
@@ -373,7 +334,7 @@ class LogoParser
         return $this->_logo->getIYd($y);
     }
 
-    public function pushWarn($code, $x, $y, $w)
+    public function pushWarn(int $code, int $x, int $y, string $w): void
     {
         $count = count($this->_warnings);
         if ($count > 4 * $this->_maxW) {
@@ -387,22 +348,22 @@ class LogoParser
         array_push($this->_warnings, $code, $x, $y, $w);
     }
 
-    public function getX()
+    public function getX(): int
     {
         return $this->_lineX;
     }
 
-    public function getY()
+    public function getY(): int
     {
         return $this->_lineY;
     }
 
-    public function getW()
+    public function getW(): string
     {
         return $this->_lineW;
     }
 
-    public function _getXY($s, $d, $w = '')
+    public function _getXY(string $s, int $d, string $w = ''): void
     {
         $i = 0;
         $x = 0;
@@ -420,7 +381,7 @@ class LogoParser
         $this->_lineW = $w;
     }
 
-    public function removeLocalVars()
+    public function removeLocalVars(): void
     {
         $locals = end($this->_var_stack);
         if (!$locals) {
@@ -504,7 +465,7 @@ class LogoParser
     {
         $locals = end($this->_var_stack);
         if (!$this->_args) {
-            if ($word[0] !== '"') {
+            if (!str_starts_with($word, '"')) {
                 return $this->errorAt(LOGO_ERROR_MAKE_NEED_QUOTE, $source, $offset, $word);
             }
             $name = substr($word, 1);
@@ -523,7 +484,7 @@ class LogoParser
         }
 
         $name = array_pop($this->_args);
-        if ($word[0] === '"') {
+        if (str_starts_with($word, '"')) {
             $value = substr($word, 1);
         } elseif (!$this->isNumber($word, $real, $value)) {
             return $this->errorAt(LOGO_ERROR_MAKE_INVALID_VALUE, $source, $offset, $word);
@@ -565,7 +526,7 @@ class LogoParser
         $this->_vars->setVar($kind . 'COLOUR', $value);
     }
 
-    private function numericCommand(string $command, $value, string $source, int $offset, string $word): void
+    private function numericCommand(string $command, int|float|bool $value, string $source, int $offset, string $word): void
     {
         if (in_array($command, ['REPEAT', 'IF', 'FOREVER'], true)) {
             $this->_repeatT[] = round($value);
@@ -630,7 +591,7 @@ class LogoParser
     }
 
     /** Execute a source range with inclusive byte offsets, keeping diagnostics relative to the original program. */
-    public function _parse($s, $i, $U): int
+    public function _parse(string $s, int $i, int $U): int
     {
         for (;; ++$i) {
             // Empty repeat bodies must also observe the deadline.
@@ -701,7 +662,7 @@ class LogoParser
                     $this->_to_counting_args = false;
                 } elseif ($this->_to_counting_args) {
                     $name = substr($w, 1);
-                    if ($w[0] === ':' && $this->isGood($name)) {
+                    if (str_starts_with($w, ':') && $this->isGood($name)) {
                         $proc = array_key_last($this->_to_args);
                         if ($this->_to_args[$proc]->isVar($name)) {
                             return $this->errorAt(LOGO_ERROR_REPEAT_PROC_ARG, $s, $i, $w);
@@ -852,7 +813,7 @@ class LogoParser
         return LOGO_OK;
     }
 
-    public function parse($s = ''): int
+    public function parse(string $s = ''): int
     {
         // Only the canvas and global variables persist across source strings.
         $this->_coms = $this->_args = [];

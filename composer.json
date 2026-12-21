@@ -13,10 +13,10 @@
     },
     "autoload": {
         "classmap": [
-            "class.logo.php",
-            "class.logo.expression.php",
-            "class.logo.parser.php",
-            "class.storage.php"
+            "src/class.logo.php",
+            "src/class.logo.expression.php",
+            "src/class.logo.parser.php",
+            "src/class.storage.php"
         ]
     },
     "scripts": {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
-         bootstrap="class.logo.parser.php"
+         bootstrap="src/class.logo.parser.php"
          cacheDirectory=".phpunit.cache"
          failOnDeprecation="true"
          failOnNotice="true"
@@ -9,11 +9,7 @@
          failOnWarning="true">
     <source>
         <include>
-            <file>class.logo.php</file>
-            <file>class.logo.expression.php</file>
-            <file>class.logo.parser.php</file>
-            <file>class.storage.php</file>
-            <file>utils.php</file>
+            <directory suffix=".php">src</directory>
         </include>
     </source>
     <testsuites>

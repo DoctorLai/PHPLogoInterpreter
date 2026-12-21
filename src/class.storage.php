@@ -4,13 +4,13 @@ class Storage
 {
     private array $_pairs = [];
 
-    public function __construct($pairs = [])
+    public function __construct(iterable $pairs = [])
     {
         $this->Storage($pairs);
     }
 
     /** Retained for callers that explicitly initialized an existing store. */
-    public function Storage($pairs = []): void
+    public function Storage(iterable $pairs = []): void
     {
         foreach ($pairs as $name => $value) {
             $this->setVar($name, $value);
@@ -32,22 +32,22 @@ class Storage
         return array_values($this->_pairs);
     }
 
-    public function isVar($name): bool
+    public function isVar(string|int $name): bool
     {
         return array_key_exists($name, $this->_pairs);
     }
 
-    public function getVar($name): mixed
+    public function getVar(string|int $name): mixed
     {
         return $this->_pairs[$name] ?? null;
     }
 
-    public function delVar($name): void
+    public function delVar(string|int $name): void
     {
         unset($this->_pairs[$name]);
     }
 
-    public function setVar($name, $value): void
+    public function setVar(string|int $name, mixed $value): void
     {
         $this->delVar($name);
         if ($value !== null) {
@@ -55,7 +55,7 @@ class Storage
         }
     }
 
-    public function _setVar($name, $value): void
+    public function _setVar(string|int $name, mixed $value): void
     {
         if ($name) {
             $this->delVar($name);

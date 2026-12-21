@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-21
+
+### Added
+
+- Open the [original online demo](https://steakovercooked.com/Software.Logo)
+  from the tutorial footer.
+
+### Changed
+
+- Moved the library into [src/](src/). Load `src/class.logo.parser.php` when
+  not using Composer. The Composer classmap and the runtime ZIP use the new paths.
+- Declared PHP 8 parameter, return and property types in the canvas, parser,
+  variable store and helper functions, and replaced the message `switch` with
+  `match`. Arguments that PHP cannot coerce, such as `null` distances, now
+  raise a `TypeError`.
+
+### Fixed
+
+- `%`, `&`, `|`, `<<` and `>>` reject operands outside the integer range
+  instead of wrapping them silently and warning on PHP 8.5.
+- Removed a doubled space from the procedure limit error.
+
 ## 2026-12-20
 
 ### Added

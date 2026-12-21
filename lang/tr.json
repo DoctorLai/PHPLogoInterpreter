@@ -16,6 +16,7 @@
   "instructions": "GD ve PNG desteğiyle PHP 8.2 veya üzerini kurun. ZIP dosyasını açıp çıkan klasörde bu komutu çalıştırın.",
   "download": "İndir",
   "reference": "Komut kılavuzu",
+  "demo": "Çevrimiçi demo",
   "privacy": "Gizlilik",
   "version": "Sürüm"
 }

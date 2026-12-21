@@ -96,13 +96,20 @@ final class LogoExpression
             if (!$evaluate) {
                 continue;
             }
+            if (in_array($operator, ['%', '&', '|', '<<', '>>'], true)) {
+                $left = self::integerOperand($left);
+                $right = self::integerOperand($right);
+                if ($left === null || $right === null) {
+                    return null;
+                }
+            }
 
             $left = match ($operator) {
                 '+' => $left + $right,
                 '-' => $left - $right,
                 '*' => $left * $right,
                 '/' => $right == 0 ? null : $left / $right,
-                '%' => (int) $right === 0 ? null : (int) $left % (int) $right,
+                '%' => $right === 0 ? null : $left % $right,
                 '**' => $left == 0 && $right < 0 ? null : $left ** $right,
                 '=', '==' => $left == $right,
                 '===' => $left === $right,
@@ -113,10 +120,10 @@ final class LogoExpression
                 '>=' => $left >= $right,
                 '&&' => $left && $right,
                 '||' => $left || $right,
-                '&' => (int) $left & (int) $right,
-                '|' => (int) $left | (int) $right,
-                '<<' => (int) $right < 0 ? null : (int) $left << (int) $right,
-                '>>' => (int) $right < 0 ? null : (int) $left >> (int) $right,
+                '&' => $left & $right,
+                '|' => $left | $right,
+                '<<' => $right < 0 ? null : $left << $right,
+                '>>' => $right < 0 ? null : $left >> $right,
             };
             if ($left === null || !is_finite((float) $left)) {
                 return null;
@@ -124,5 +131,14 @@ final class LogoExpression
         }
 
         return $left;
+    }
+
+    /** Null for floats outside the int range, which an (int) cast wraps silently and PHP 8.5 warns about. */
+    private static function integerOperand(int|float|bool $value): ?int
+    {
+        if (is_float($value) && ($value < PHP_INT_MIN || $value >= -(float) PHP_INT_MIN)) {
+            return null;
+        }
+        return (int) $value;
     }
 }
