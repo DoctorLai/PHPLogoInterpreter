@@ -3,6 +3,8 @@
   "language": "Lugha",
   "title": "Chora kwa Logo",
   "intro": "Chagua mchoro ili kuona amri zake za Logo. PHP hutumia GD kutengeneza kila hakikisho.",
+  "description": "Jifunze michoro ya kobe ya Logo ukitumia PHP Logo Interpreter. Gundua programu za mfano na michoro yao, kisha tengeneza picha za PNG kwenye kompyuta yako.",
+  "keywords": "Logo, michoro ya kobe, programu za Logo, PHP, GD, PNG, mafunzo",
   "flower": "Ua",
   "flowerTip": "Utaratibu wa PETAL huchora petali moja. Kila RT 15 humgeuza kasa kwa digrii 15 kabla ya petali inayofuata.",
   "spiral": "Msokoto",

@@ -8,6 +8,8 @@
   includes the license.
 - Open the [original online demo](https://steakovercooked.com/Software.Logo)
   from the tutorial footer.
+- Give each tutorial page a localized search description and keywords,
+  canonical and `hreflang` links between translations, and a social preview.
 
 ### Changed
 

@@ -3,6 +3,8 @@
   "language": "Ngôn ngữ",
   "title": "Vẽ bằng Logo",
   "intro": "Chọn hình để xem các lệnh Logo dùng để vẽ. PHP dùng GD để tạo từng hình xem trước.",
+  "description": "Học đồ họa con rùa của Logo với PHP Logo Interpreter. Khám phá các chương trình mẫu cùng hình vẽ của chúng, rồi tạo ảnh PNG trên máy tính của bạn.",
+  "keywords": "Logo, đồ họa con rùa, lập trình Logo, trình thông dịch Logo, PHP, GD, PNG, hướng dẫn",
   "flower": "Bông hoa",
   "flowerTip": "Thủ tục PETAL vẽ một cánh hoa. Mỗi lệnh RT 15 xoay rùa 15 độ trước khi vẽ cánh tiếp theo.",
   "spiral": "Xoắn ốc",

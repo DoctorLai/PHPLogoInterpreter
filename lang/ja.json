@@ -3,6 +3,8 @@
   "language": "言語",
   "title": "Logo で絵を描こう",
   "intro": "図形を選ぶと、描画に使った Logo コマンドが表示されます。プレビューは PHP の GD で生成しています。",
+  "description": "PHP Logo Interpreter で Logo のタートルグラフィックスを学びましょう。サンプルプログラムと描画結果を確認し、手元の環境で PNG 画像を生成できます。",
+  "keywords": "Logo, タートルグラフィックス, Logo プログラミング, Logo インタープリター, PHP, GD, PNG, チュートリアル",
   "flower": "花",
   "flowerTip": "PETAL 手続きは花びらを 1 枚描きます。RT 15 でカメを右に 15 度回してから、次の花びらを描きます。",
   "spiral": "渦巻き",

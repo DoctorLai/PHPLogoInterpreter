@@ -3,6 +3,8 @@
   "language": "Język",
   "title": "Rysuj w Logo",
   "intro": "Wybierz rysunek, aby zobaczyć polecenia Logo. PHP tworzy każdy podgląd za pomocą GD.",
+  "description": "Poznaj grafikę żółwia w języku Logo dzięki PHP Logo Interpreter. Przeglądaj przykładowe programy i ich rysunki, a potem twórz obrazy PNG na swoim komputerze.",
+  "keywords": "Logo, grafika żółwia, programowanie w Logo, interpreter Logo, PHP, GD, PNG, samouczek",
   "flower": "Kwiat",
   "flowerTip": "Procedura PETAL rysuje jeden płatek. Polecenie RT 15 obraca żółwia o 15 stopni przed narysowaniem kolejnego płatka.",
   "spiral": "Spirala",

@@ -3,6 +3,8 @@
   "language": "Idioma",
   "title": "Desenhe com Logo",
   "intro": "Escolha um desenho para ver os comandos Logo. O PHP gera cada prévia com GD.",
+  "description": "Aprenda os gráficos de tartaruga do Logo com o PHP Logo Interpreter. Explore programas de exemplo e seus desenhos e depois gere imagens PNG no seu computador.",
+  "keywords": "Logo, gráficos de tartaruga, programação Logo, interpretador Logo, PHP, GD, PNG, tutorial",
   "flower": "Flor",
   "flowerTip": "O procedimento PETAL desenha uma pétala. Cada comando RT 15 gira a tartaruga 15 graus antes da próxima pétala.",
   "spiral": "Espiral",

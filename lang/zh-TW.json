@@ -3,6 +3,8 @@
   "language": "語言",
   "title": "用 Logo 繪圖",
   "intro": "選擇圖案，查看繪製它的 Logo 指令。每張預覽圖都由 PHP 的 GD 擴充套件產生。",
+  "description": "使用 PHP Logo Interpreter 學習 Logo 海龜繪圖。瀏覽範例程式與其圖案，然後在本機產生 PNG 圖片。",
+  "keywords": "Logo, 海龜繪圖, Logo 程式設計, Logo 直譯器, PHP, GD, PNG, 程式教學",
   "flower": "花朵",
   "flowerTip": "PETAL 程序會畫出一片花瓣。每次執行 RT 15，海龜都會向右轉 15 度，再畫下一片花瓣。",
   "spiral": "螺旋",

@@ -3,6 +3,8 @@
   "language": "Sprache",
   "title": "Zeichnen mit Logo",
   "intro": "Wähle eine Zeichnung, um die Logo-Befehle zu sehen. PHP erzeugt jede Vorschau mit GD.",
+  "description": "Lerne die Turtle-Grafik von Logo mit dem PHP Logo Interpreter. Entdecke Beispielprogramme und ihre Zeichnungen und erzeuge dann PNG-Bilder auf deinem Computer.",
+  "keywords": "Logo, Turtle-Grafik, Logo-Programmierung, Logo-Interpreter, PHP, GD, PNG, Tutorial",
   "flower": "Blume",
   "flowerTip": "Die Prozedur PETAL zeichnet ein Blütenblatt. RT 15 dreht die Schildkröte vor dem nächsten Blatt um 15 Grad.",
   "spiral": "Spirale",
