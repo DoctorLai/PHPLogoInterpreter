@@ -31,7 +31,7 @@ a PHP application. Neither requires Node.js or Composer.
 [![Top language](https://img.shields.io/github/languages/top/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter)
 [![PHP share](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2FPHPLogoInterpreter%2Fbadges%2Fphp.json)](https://github.com/doctorlai/PHPLogoInterpreter/tree/badges)
 [![JavaScript share](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2FPHPLogoInterpreter%2Fbadges%2Fjavascript.json)](https://github.com/doctorlai/PHPLogoInterpreter/tree/badges)
-[![License status](https://img.shields.io/badge/license-not%20declared-lightgrey)](#license)
+[![License: MIT](https://img.shields.io/badge/license-MIT-086958)](LICENSE)
 
 </details>
 
@@ -181,4 +181,4 @@ AdSense scripts are set in [docs/site.json](docs/site.json).
 
 ## License
 
-This repository does not currently declare a license.
+Released under the [MIT License](LICENSE).

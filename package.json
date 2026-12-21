@@ -2,7 +2,7 @@
   "name": "php-logo-interpreter",
   "version": "2026.12.21",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Development commands for PHP Logo Interpreter",
   "engines": {
     "node": ">=22"

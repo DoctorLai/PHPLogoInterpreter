@@ -2,6 +2,7 @@
     "name": "doctorlai/php-logo-interpreter",
     "description": "Interpret Logo turtle graphics commands and draw on PHP GD images.",
     "type": "library",
+    "license": "MIT",
     "require": {
         "php": "^8.2",
         "ext-gd": "*"

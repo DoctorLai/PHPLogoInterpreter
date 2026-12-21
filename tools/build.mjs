@@ -75,6 +75,7 @@ const files = [
   "composer.json",
   "composer.lock",
   "README.md",
+  "LICENSE",
   "CHANGELOG.md",
   "CONTRIBUTING.md",
   "PRIVACY.md",
