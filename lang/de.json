@@ -16,6 +16,7 @@
   "instructions": "Installiere PHP ab Version 8.2 mit GD und PNG-Unterstützung. Entpacke die ZIP-Datei und führe diesen Befehl im entpackten Ordner aus.",
   "download": "Herunterladen",
   "reference": "Befehlsreferenz",
+  "demo": "Online-Demo",
   "privacy": "Datenschutz",
   "version": "Version"
 }

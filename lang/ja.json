@@ -16,6 +16,7 @@
   "instructions": "PNG 対応の GD と PHP 8.2 以上をインストールします。ZIP を展開し、そのフォルダーで次のコマンドを実行してください。",
   "download": "ダウンロード",
   "reference": "コマンド一覧",
+  "demo": "オンラインデモ",
   "privacy": "プライバシー",
   "version": "バージョン"
 }

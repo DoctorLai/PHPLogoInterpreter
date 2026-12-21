@@ -16,6 +16,7 @@
   "instructions": "Installez PHP 8.2 ou ultérieur avec GD et la prise en charge de PNG. Décompressez le ZIP et exécutez cette commande dans le dossier obtenu.",
   "download": "Télécharger",
   "reference": "Guide des commandes",
+  "demo": "Démo en ligne",
   "privacy": "Confidentialité",
   "version": "Version"
 }

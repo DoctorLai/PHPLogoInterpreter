@@ -16,6 +16,7 @@
   "instructions": "Zainstaluj PHP 8.2 lub nowszy z GD i obsługą PNG. Rozpakuj ZIP i uruchom to polecenie w rozpakowanym folderze.",
   "download": "Pobierz",
   "reference": "Opis poleceń",
+  "demo": "Demo online",
   "privacy": "Prywatność",
   "version": "Wersja"
 }

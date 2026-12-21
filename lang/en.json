@@ -16,6 +16,7 @@
   "instructions": "Install PHP 8.2+ with GD and PNG support. Extract the ZIP, then run this command in the extracted folder.",
   "download": "Download",
   "reference": "Command reference",
+  "demo": "Online demo",
   "privacy": "Privacy",
   "version": "Version"
 }

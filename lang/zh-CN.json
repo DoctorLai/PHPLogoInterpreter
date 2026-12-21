@@ -16,6 +16,7 @@
   "instructions": "安装 PHP 8.2 或更高版本，并启用支持 PNG 的 GD 扩展。解压 ZIP 文件后，在解压目录中运行以下命令。",
   "download": "下载",
   "reference": "指令参考",
+  "demo": "在线演示",
   "privacy": "隐私说明",
   "version": "版本"
 }

@@ -2,6 +2,11 @@
 
 ## 2026-12-21
 
+### Added
+
+- Open the [original online demo](https://steakovercooked.com/Software.Logo)
+  from the tutorial footer.
+
 ### Changed
 
 - Moved the library into [src/](src/). Load `src/class.logo.parser.php` when

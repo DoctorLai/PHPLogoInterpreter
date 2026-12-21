@@ -16,6 +16,7 @@
   "instructions": "Cài PHP 8.2 trở lên với GD và hỗ trợ PNG. Giải nén tệp ZIP rồi chạy lệnh này trong thư mục vừa giải nén.",
   "download": "Tải xuống",
   "reference": "Tra cứu lệnh",
+  "demo": "Bản demo trực tuyến",
   "privacy": "Quyền riêng tư",
   "version": "Phiên bản"
 }
