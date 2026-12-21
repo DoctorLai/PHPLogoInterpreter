@@ -1,6 +1,6 @@
 {
   "name": "php-logo-interpreter",
-  "version": "2026.12.20",
+  "version": "2026.12.21",
   "private": true,
   "license": "UNLICENSED",
   "description": "Development commands for PHP Logo Interpreter",

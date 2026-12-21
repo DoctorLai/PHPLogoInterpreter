@@ -69,7 +69,7 @@ for (const file of readdirSync("lang")
 
 const files = [
   ...classmap,
-  "utils.php",
+  "src/utils.php",
   "sample.php",
   "bin/logo.php",
   "composer.json",

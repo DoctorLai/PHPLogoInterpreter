@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/class.logo.parser.php';
+require_once __DIR__ . '/src/class.logo.parser.php';
 
 if (!function_exists('imagepng')) {
     throw new RuntimeException('The sample requires PHP GD with PNG support.');

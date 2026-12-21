@@ -7,31 +7,31 @@ define('LOGO_WINDOW', 2);
 class Logo
 {
     // X,Y Coordinates
-    public $_x;
-    public $_y;
+    public int|float $_x;
+    public int|float $_y;
     public GdImage $_im;
     // Width & Height
-    public $_imagex;
-    public $_imagey;
-    public $_half_ix;
-    public $_half_iy;
+    public int $_imagex;
+    public int $_imagey;
+    public float $_half_ix;
+    public float $_half_iy;
     // Colors
-    public $_pc;
-    public $_fc;
-    public $_sc;
+    public int|false $_pc;
+    public int|false $_fc;
+    public int|false $_sc;
     // Turtle status
-    public $_draw;
+    public bool $_draw;
     private bool $erasing = false;
-    public $_d;
-    public $_st;
+    public int|float $_d;
+    public bool $_st;
     // Fonts
-    public $_font;
-    public $_fontw;
-    public $_fonth;
+    public int $_font;
+    public int $_fontw;
+    public int $_fonth;
     // Window
-    public $_win;
+    public int $_win;
 
-    public function __construct(&$im, $r = 255, $g = 255, $b = 255, $width = 720, $height = 600)
+    public function __construct(&$im, int $r = 255, int $g = 255, int $b = 255, int $width = 720, int $height = 600)
     {
         if (!$im) {
             $im = imagecreate($width, $height);
@@ -59,17 +59,17 @@ class Logo
         $this->_fonth = imagefontheight(4);
     }
 
-    public function getFont()
+    public function getFont(): int
     {
         return $this->_font;
     }
 
-    public function isTrueColor()
+    public function isTrueColor(): bool
     {
         return imageistruecolor($this->_im);
     }
 
-    public function setFont($d)
+    public function setFont(int|float $d): void
     {
         $d = max(1, min(5, (int) $d));
         $this->_font = $d;
@@ -77,7 +77,7 @@ class Logo
         $this->_fonth = imagefontheight($d);
     }
 
-    public static function getRGB($rgb, &$r, &$g, &$b)
+    public static function getRGB(int|float $rgb, &$r, &$g, &$b): void
     {
         $rgb = (int) $rgb;
         $r = ($rgb >> 16) & 0xFF;
@@ -85,56 +85,56 @@ class Logo
         $b = $rgb & 0xFF;
     }
 
-    public function printText($x, $y, $s, $font = 0)
+    public function printText(int|float $x, int|float $y, string $s, int $font = 0): int
     {
         $font = $font ?: $this->_font;
         imagestring($this->_im, $font, $this->getIXd($x), $this->getIYd($y), $s, $this->_pc);
         return imagefontheight($font);
     }
 
-    public function printTextUp($x, $y, $s, $font = 0)
+    public function printTextUp(int|float $x, int|float $y, string $s, int $font = 0): int
     {
         $font = $font ?: $this->_font;
         imagestringup($this->_im, $font, $this->getIXd($x), $this->getIYd($y), $s, $this->_pc);
         return imagefontwidth($font);
     }
 
-    public function getImageX()
+    public function getImageX(): int
     {
         return $this->_imagex;
     }
 
-    public function getImageY()
+    public function getImageY(): int
     {
         return $this->_imagey;
     }
 
-    public function getImageHX()
+    public function getImageHX(): float
     {
         return $this->_half_ix;
     }
 
-    public function getImageHY()
+    public function getImageHY(): float
     {
         return $this->_half_iy;
     }
 
-    public function st()
+    public function st(): void
     {
         $this->_st = true;
     }
 
-    public function ht()
+    public function ht(): void
     {
         $this->_st = false;
     }
 
-    public function getTurtle()
+    public function getTurtle(): bool
     {
         return $this->_st;
     }
 
-    public function drawTurtle()
+    public function drawTurtle(): void
     {
         if ($this->_st) {
             $t = $this->_draw;
@@ -146,30 +146,30 @@ class Logo
         }
     }
 
-    public function home()
+    public function home(): void
     {
         $this->_d = 0;
         $this->lineTo(0, 0, true);
     }
 
-    public function getD()
+    public function getD(): int|float
     {
         return $this->_d;
     }
 
-    public function setD($d)
+    public function setD(int|float $d): void
     {
         $this->_d = $d;
     }
 
-    public function dot()
+    public function dot(): void
     {
         if ($this->_draw) {
             imagesetpixel($this->_im, $this->getIX(), $this->getIY(), $this->strokeColor());
         }
     }
 
-    public function dotxy($x, $y)
+    public function dotxy(int|float $x, int|float $y): void
     {
         if (!$this->_draw) {
             return;
@@ -185,7 +185,7 @@ class Logo
         $this->_y = $dy;
     }
 
-    public function pixelxy($x, $y)
+    public function pixelxy(int|float $x, int|float $y): int
     {
         $xx = $this->getIXd($x);
         $yy = $this->getIYd($y);
@@ -195,82 +195,81 @@ class Logo
         return 0;
     }
 
-    public function pixel()
+    public function pixel(): int
     {
         return $this->pixelxy($this->_x, $this->_y);
     }
 
-    public function cs()
+    public function cs(): void
     {
         $this->clean();
         $this->setXY(0, 0);
         $this->_d = 0;
     }
 
-    public function clear()
+    public function clear(): void
     {
         $this->clean();
     }
 
-    public function setWrap($d)
+    public function setWrap(int $d): void
     {
-        $d = (int) $d;
         $this->_win = in_array($d, [LOGO_WRAP, LOGO_FENCE], true) ? $d : LOGO_WINDOW;
         if ($this->_win !== LOGO_WINDOW && $this->isOut()) {
             $this->setXY(0, 0);
         }
     }
 
-    public function isWrap()
+    public function isWrap(): int
     {
         return $this->_win;
     }
 
-    public function wrapX($x)
+    public function wrapX(int|float $x): int|float
     {
         $this->_crossPoint($this->_x, $this->_y, $x, $this->_y, $nx, $ny);
         return $nx;
     }
 
-    public function wrapY($y)
+    public function wrapY(int|float $y): int|float
     {
         $this->_crossPoint($this->_x, $this->_y, $this->_x, $y, $nx, $ny);
         return $ny;
     }
 
-    public function setX($x)
+    public function setX(int|float $x): void
     {
         $x = round($x);
         $this->_x = $this->wrapX($x);
     }
 
-    public function setY($y)
+    public function setY(int|float $y): void
     {
         $y = round($y);
         $this->_y = $this->wrapY($y);
     }
 
-    public function setXY($x, $y)
+    public function setXY(int|float $x, int|float $y): void
     {
         $this->_crossPoint($this->_x, $this->_y, $x, $y, $this->_x, $this->_y);
     }
 
-    public function getX()
+    public function getX(): int|float
     {
         return $this->wrapX($this->_x);
     }
 
-    public function getY()
+    public function getY(): int|float
     {
         return $this->wrapY($this->_y);
     }
 
-    public function getIXd($d): int
+    public function getIXd(int|float $d): int
     {
         return (int) (round($this->wrapX($d)) + $this->_half_ix);
     }
 
-    public function getIYd($d): int
+    public function getIYd(int|float $d): int
     {
         return (int) (round($this->wrapY($d)) + $this->_half_iy);
     }
@@ -285,17 +284,17 @@ class Logo
         return $this->getIYd($this->_y);
     }
 
-    public function togglePenStatus()
+    public function togglePenStatus(): void
     {
         $this->_draw = !$this->_draw;
     }
 
-    public function penStatus()
+    public function penStatus(): bool
     {
         return $this->_draw;
     }
 
-    public function drawLine($x1, $y1, $x2, $y2)
+    public function drawLine(int|float $x1, int|float $y1, int|float $x2, int|float $y2): void
     {
         $k = $this->_draw;
         $this->_draw = true;
@@ -310,7 +309,7 @@ class Logo
         }
     }
 
-    public function jump($d)
+    public function jump(int|float $d): void
     {
         $k = $this->_draw;
         $this->pu();
@@ -318,17 +317,17 @@ class Logo
         $this->_draw = $k;
     }
 
-    public function jmp($d)
+    public function jmp(int|float $d): void
     {
         $this->jump($d);
     }
 
-    public function turn($d)
+    public function turn(int|float $d): void
     {
         $this->rt($d);
     }
 
-    public function arc($a, $r)
+    public function arc(int|float $a, int|float $r): void
     {
         $a = round($a) % 360;
         $r = round($r);
@@ -360,27 +359,27 @@ class Logo
         }
     }
 
-    public function isOutXY($x, $y)
+    public function isOutXY(int|float $x, int|float $y): bool
     {
         return abs($x) > $this->_half_ix || abs($y) > $this->_half_iy;
     }
 
-    public function isOut()
+    public function isOut(): bool
     {
         return $this->isOutXY($this->_x, $this->_y);
     }
 
-    public function isIn()
+    public function isIn(): bool
     {
         return !$this->isOut();
     }
 
-    public function isInXY($x, $y)
+    public function isInXY(int|float $x, int|float $y): bool
     {
         return !$this->isOutXY($x, $y);
     }
 
-    public function _crossPoint($sx, $sy, $ex, $ey, &$fx, &$fy)
+    public function _crossPoint(int|float $sx, int|float $sy, int|float $ex, int|float $ey, &$fx, &$fy): void
     {
         if ($this->_win === LOGO_WINDOW || !$this->isOutXY($ex, $ey)) {
             $fx = $ex;
@@ -406,7 +405,7 @@ class Logo
     }
 
     /** First edge on a segment leaving the canvas, and the translation to the opposite edge. */
-    private function edgeIntersection($sx, $sy, $ex, $ey): array
+    private function edgeIntersection(int|float $sx, int|float $sy, int|float $ex, int|float $ey): array
     {
         $x = max(-$this->_half_ix, min($this->_half_ix, $ex));
         $y = max(-$this->_half_iy, min($this->_half_iy, $ey));
@@ -421,7 +420,7 @@ class Logo
         return [$x, $y, 2 * $x, 2 * $y];
     }
 
-    private function drawSegment($x1, $y1, $x2, $y2): void
+    private function drawSegment(int|float $x1, int|float $y1, int|float $x2, int|float $y2): void
     {
         imageline(
             $this->_im,
@@ -433,7 +432,7 @@ class Logo
         );
     }
 
-    public function lineTo($x, $y, $moveToPlace = false)
+    public function lineTo(int|float $x, int|float $y, bool $moveToPlace = false): void
     {
         if (($x == $this->_x) && ($y == $this->_y)) {
             return;
@@ -462,13 +461,13 @@ class Logo
         }
     }
 
-    public function setPC($d)
+    public function setPC(int|float $d): void
     {
         $this->getRGB($d, $r, $g, $b);
         $this->setPCrgb($r, $g, $b);
     }
 
-    public function setPCrgb($r, $g, $b)
+    public function setPCrgb(int $r, int $g, int $b): void
     {
         $this->_pc = imagecolorresolve($this->_im, $r, $g, $b);
     }
@@ -481,70 +480,70 @@ class Logo
         imagesetthickness($this->_im, (int) $pixels);
     }
 
-    public function setFC($d)
+    public function setFC(int|float $d): void
     {
         $this->getRGB($d, $r, $g, $b);
         $this->setFCrgb($r, $g, $b);
     }
 
-    public function setFCrgb($r, $g, $b)
+    public function setFCrgb(int $r, int $g, int $b): void
     {
         $this->_fc = imagecolorresolve($this->_im, $r, $g, $b);
     }
 
-    public function setSC($d)
+    public function setSC(int|float $d): void
     {
         $this->getRGB($d, $r, $g, $b);
         $this->setSCrgb($r, $g, $b);
     }
 
-    public function setSCrgb($r, $g, $b)
+    public function setSCrgb(int $r, int $g, int $b): void
     {
         $this->_sc = imagecolorresolve($this->_im, $r, $g, $b);
     }
 
-    public function getPC()
+    public function getPC(): int
     {
         return (int) $this->_pc;
     }
 
-    public function getFC()
+    public function getFC(): int
     {
         return (int) $this->_fc;
     }
 
-    public function getSC()
+    public function getSC(): int
     {
         return (int) $this->_sc;
     }
 
-    public function pu()
+    public function pu(): void
     {
         $this->_draw = false;
     }
 
-    public function pd()
+    public function pd(): void
     {
         $this->_draw = true;
         $this->erasing = false;
     }
 
-    public function rt($d)
+    public function rt(int|float $d): void
     {
         $this->_d += $d;
     }
 
-    public function lt($d)
+    public function lt(int|float $d): void
     {
         $this->rt(-$d);
     }
 
-    public function walk($d)
+    public function walk(int|float $d): void
     {
         $this->fd($d);
     }
 
-    public function getDestination($distance): array
+    public function getDestination(int|float $distance): array
     {
         $angle = deg2rad($this->_d);
         return [
@@ -553,7 +552,7 @@ class Logo
         ];
     }
 
-    public function fd($d)
+    public function fd(int|float $d): void
     {
         if ($d == 0) {
             return;
@@ -562,38 +561,38 @@ class Logo
         $this->lineTo($x, $y, true);
     }
 
-    public function clean()
+    public function clean(): void
     {
         imagefilledrectangle($this->_im, 0, 0, $this->_imagex - 1, $this->_imagey - 1, $this->_sc);
     }
 
-    public function bk($d)
+    public function bk(int|float $d): void
     {
         $this->fd(-$d);
     }
 
-    public function fill()
+    public function fill(): void
     {
         if ($this->isIn()) {
             imagefill($this->_im, $this->getIX(), $this->getIY(), $this->_fc);
         }
     }
 
-    public function fillxy($x, $y)
+    public function fillxy(int|float $x, int|float $y): void
     {
         if ($this->isInXY($x, $y)) {
             imagefill($this->_im, $this->getIXd($x), $this->getIYd($y), $this->_fc);
         }
     }
 
-    public function fillxyc($x, $y, $c)
+    public function fillxyc(int|float $x, int|float $y, int $c): void
     {
         if ($this->isInXY($x, $y)) {
             imagefill($this->_im, $this->getIXd($x), $this->getIYd($y), $c);
         }
     }
 
-    public function pe()
+    public function pe(): void
     {
         $this->_draw = true;
         $this->erasing = true;

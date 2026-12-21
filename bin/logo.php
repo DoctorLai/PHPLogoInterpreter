@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 // Standard output carries only PNG data.
 ini_set('display_errors', 'stderr');
 
-require_once dirname(__DIR__) . '/class.logo.parser.php';
+require_once dirname(__DIR__) . '/src/class.logo.parser.php';
 
 $usage = "Usage: php bin/logo.php [program.logo|-] > drawing.png\nOmit the file or use - to read from stdin.\n";
 $input = $argv[1] ?? '-';

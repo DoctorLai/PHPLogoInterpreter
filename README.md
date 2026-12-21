@@ -64,7 +64,7 @@ square centered on a white canvas.
 ```php
 <?php
 
-require_once __DIR__ . '/class.logo.parser.php';
+require_once __DIR__ . '/src/class.logo.parser.php';
 
 $image = imagecreatetruecolor(360, 240);
 if ($image === false) {
@@ -86,9 +86,10 @@ if (!imagepng($image, __DIR__ . '/square.png')) {
 }
 ```
 
-The [parser entry point](class.logo.parser.php) loads its dependencies. After
-`composer install`, you can use `require_once __DIR__ . '/vendor/autoload.php';`
-instead. The [canvas](class.logo.php) draws directly into the supplied image.
+The library lives in [src/](src/). Its [parser entry point](src/class.logo.parser.php)
+loads its dependencies. After `composer install`, you can use
+`require_once __DIR__ . '/vendor/autoload.php';` instead. The
+[canvas](src/class.logo.php) draws directly into the supplied image.
 
 `parse()` returns `LOGO_OK` (`0`) on success. On failure, `getMsg()` includes
 the row and column. Commands already executed are not rolled back. Warnings
@@ -100,8 +101,9 @@ them on the image. A second `parse()` keeps the drawing, turtle state and global
 
 Commands and names are case-insensitive. Separate arguments with whitespace.
 Keep each numeric expression in one word, as in `rt 360/:sides`. Expressions
-support decimals, parentheses, arithmetic, comparisons such as `=` and `<`,
-and logical `&&` and `||`. Use `;`, `#` or `//` for a line comment, or
+support decimals, parentheses, arithmetic including `%` and `**`, comparisons
+such as `=`, `<>` and `<=`, integer bitwise `&`, `|`, `<<` and `>>`, and
+logical `&&` and `||`. Use `;`, `#` or `//` for a line comment, or
 `/* ... */` for a block comment.
 
 ```text
