@@ -15,7 +15,7 @@ a PHP application. Neither requires Node.js or Composer.
 
 [Illustrated tutorial](https://doctorlai.github.io/PHPLogoInterpreter/) ·
 [Logo examples](examples/) · [Command reference](#logo-syntax) ·
-[Original online demo](https://steakovercooked.com/?do=Software.Logo)
+[Original online demo](https://steakovercooked.com/Software.Logo)
 
 <details>
 <summary>Repository activity and languages</summary>
