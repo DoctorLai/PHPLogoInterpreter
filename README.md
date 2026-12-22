@@ -22,8 +22,8 @@ a PHP application. Neither requires Node.js or Composer.
 
 [![Last commit](https://img.shields.io/github/last-commit/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/commits/main/)
 [![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/pulse)
-[![Stars](https://img.shields.io/github/stars/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/stargazers)
-[![Watchers](https://img.shields.io/github/watchers/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/watchers)
+[![Stars](https://img.shields.io/github/stars/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter)
+[![Watchers](https://img.shields.io/github/watchers/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter)
 [![Forks](https://img.shields.io/github/forks/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/issues)
 [![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/PHPLogoInterpreter)](https://github.com/doctorlai/PHPLogoInterpreter/pulls)
@@ -178,6 +178,11 @@ AdSense scripts are set in [docs/site.json](docs/site.json).
 
 [Changelog](CHANGELOG.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) ·
 [Privacy](PRIVACY.md)
+
+## Related project
+
+[LogoTurtle](https://doctorlai.github.io/LogoTurtle/) is a free Chrome extension
+for drawing with Logo, with a step-by-step tutorial.
 
 ## License
 
