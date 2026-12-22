@@ -183,6 +183,17 @@ for (const [locale, texts] of locales) {
   });
   writeFileSync(`${site}/${filename(locale)}`, html);
 }
+const pages = Array.from(
+  locales.keys(),
+  (locale) => `  <url><loc>${escape(address(locale))}</loc></url>\n`,
+);
+writeFileSync(
+  `${site}/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.join("")}</urlset>
+`,
+);
 console.log(
   `Built dist/php-logo-interpreter.zip and ${site} (${locales.size} languages, ${stamp}).`,
 );

@@ -6,6 +6,8 @@
 
 - Open the related [LogoTurtle](https://doctorlai.github.io/LogoTurtle/)
   Chrome extension from the tutorial footer and the README.
+- Publish a `sitemap.xml` that lists every tutorial translation.
+- Explain advertising cookies and how to opt out in [PRIVACY.md](PRIVACY.md).
 
 ## 2026-12-21
 
