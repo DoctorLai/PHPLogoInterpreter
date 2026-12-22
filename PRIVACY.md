@@ -21,8 +21,8 @@ browser details and the pages you visit. See
 and [Google's privacy policy](https://policies.google.com/privacy). The
 tutorial works if you block these scripts.
 
-The original online demo, DeepWiki and badge providers are separate services.
-Their own policies apply when you visit them or request their assets. Content
-you submit in a public GitHub issue or pull request can be read by others.
-Use synthetic input when reporting bugs and follow [SECURITY.md](SECURITY.md)
-for private disclosures.
+The original online demo, the LogoTurtle tutorial, DeepWiki and badge
+providers are separate services. Their own policies apply when you visit them
+or request their assets. Content you submit in a public GitHub issue or pull
+request can be read by others. Use synthetic input when reporting bugs and
+follow [SECURITY.md](SECURITY.md) for private disclosures.

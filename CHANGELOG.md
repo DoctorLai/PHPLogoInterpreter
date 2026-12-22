@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22
+
+### Added
+
+- Open the related [LogoTurtle](https://doctorlai.github.io/LogoTurtle/)
+  Chrome extension from the tutorial footer and the README.
+
 ## 2026-12-21
 
 ### Added
