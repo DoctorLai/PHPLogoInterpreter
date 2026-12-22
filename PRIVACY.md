@@ -21,6 +21,16 @@ browser details and the pages you visit. See
 and [Google's privacy policy](https://policies.google.com/privacy). The
 tutorial works if you block these scripts.
 
+Third-party vendors, including Google, use cookies to serve ads based on your
+prior visits to this website or other websites. Google's advertising cookies
+enable it and its partners to serve ads based on your visits to this site and
+other sites on the Internet. You can opt out of personalized advertising in
+[Google's Ads Settings](https://www.google.com/settings/ads), or opt out of
+some third-party vendors' cookies at
+[aboutads.info](https://www.aboutads.info/choices/). To opt out of Google
+Analytics, install
+[Google's browser add-on](https://tools.google.com/dlpage/gaoptout).
+
 The original online demo, the LogoTurtle tutorial, DeepWiki and badge
 providers are separate services. Their own policies apply when you visit them
 or request their assets. Content you submit in a public GitHub issue or pull

@@ -92,8 +92,8 @@ It reads GitHub's language byte counts and commits only changed badge data.
 Both workflows can be run manually on `main`.
 
 [docs/site.json](docs/site.json) sets the tutorial's published address and
-third-party scripts. `url` (an HTTPS URL ending in `/`) builds each page's
-canonical, language and preview links. Set `analytics.enabled` or
+third-party scripts. `url` (an HTTPS URL ending in `/`) builds the sitemap and
+each page's canonical, language and preview links. Set `analytics.enabled` or
 `adsense.enabled` to `false` to leave a script out, or change `analytics.src`
 (an HTTPS URL) or `adsense.client` (`ca-pub-` followed by digits). The build
 rejects other values. The shared Analytics tag does not count pages served over
